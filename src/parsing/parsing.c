@@ -6,7 +6,7 @@
 /*   By: bastalze <bastalze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 12:48:19 by bastalze          #+#    #+#             */
-/*   Updated: 2026/12/01 14:27:32 by knajmech         ###   ########.fr       */
+/*   Updated: 2026/12/01 18:05:33 by bastalze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,8 @@ int	parse_description_file(char *path, t_storage *dat, char **texture_paths)
 	int	map_fd;
 
 	if (check_path_ending(path))
-		return (ft_error("Description file doesn't end in '.cub'", false), 1);
+		return (ft_error("Description file path doesn't have correct "
+				"formating", false), 1);
 	fd = open(path, O_RDONLY);
 	if (fd == -1)
 		return (ft_error("Description file could not be opened", true), 1);
