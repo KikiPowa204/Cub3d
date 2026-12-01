@@ -36,6 +36,12 @@ https://www.youtube.com/watch?v=gYRrGTC7GtA
 https://www.youtube.com/watch?v=NbSee-XM7WA
 https://www.youtube.com/watch?v=qjWkNZ0SXfo
 https://lodev.org/cgtutor/raycasting.html
+https://www.mathsisfun.com/sine-cosine-tangent.html
+https://www.vbforums.com/showthread.php?186884-Convert-an-RGB-value-to-a-long-or-a-long-to-RGB
+https://github.com/VestaManuyko/Cub3D_tester
+https://www.youtube.com/watch?v=p8u_k2LIZyo
+https://harm-smits.github.io/42docs/libs/minilibx/images.html
+
 
 LLM Claude was used to finalize the understanding of how to make the raycasting
 logic work. It helped understand the descrepency in length depending on if
