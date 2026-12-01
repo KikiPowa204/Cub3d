@@ -6,7 +6,7 @@
 /*   By: bastalze <bastalze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 13:58:33 by bastalze          #+#    #+#             */
-/*   Updated: 2026/11/24 12:22:45 by bastalze         ###   ########.fr       */
+/*   Updated: 2026/11/27 18:01:09 by bastalze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,10 @@ void	set_dir(t_storage *dat, double angle, int x, int y)
 	dat->player->orient.map.y = y;
 }
 
-int	add_player_dir(t_storage *dat, char	dir, t_pix *inmap)
+int	add_player_dir(t_storage *dat, char dir, t_pix *inmap)
 {
 	if (dat->player->dir != -1)
-		return (error("Multiple player positions", false), 1);
+		return (ft_error("Multiple player positions", false), 1);
 	dat->player->x = inmap->x + 0.5;
 	dat->player->y = inmap->y + 0.5;
 	if (dir == 'N')
@@ -45,17 +45,14 @@ int	is_player(char mapi)
 
 int	check_wall(char	*map, int i, t_storage *dat, t_pix *inmap)
 {
-	inmap->x = i % dat->img->max_w;
-	inmap->y = i / dat->img->max_w;
-	//printf("x:%d, y:%d\n", inmap->x, inmap->y);
-	//printf("dat->img->max_w:%d, dat->img->max_h:%d\n", dat->img->max_w, dat->img->max_h);
-	//printf("map[i - 1]:%c, map[i + 1]:%c, map[i - dat->img->max_w]:%c, map[i + dat->img->max_w]:%c\n",
-	//	map[i - 1], map[i + 1], map[i - dat->img->max_w], map[i + dat->img->max_w]);
-	if (inmap->x == 0 || inmap->y == 0 || inmap->x + 1 == dat->img->max_w
-			|| inmap->y + 1 == dat->img->max_h)
+	inmap->x = i % dat->max_w;
+	inmap->y = i / dat->max_w;
+	if (inmap->x == 0 || inmap->y == 0 || inmap->x + 1 == dat->max_w
+		|| inmap->y + 1 == dat->max_h)
 		return (1);
-	else if (map[i - 1] == ' ' || map[i + 1] == ' ' || map[i - dat->img->max_w] == ' '
-		|| map[i + dat->img->max_w] == ' ')
+	else if (map[i - 1] == ' ' || map[i + 1] == ' '
+		|| map[i - dat->max_w] == ' '
+		|| map[i + dat->max_w] == ' ')
 		return (1);
 	return (0);
 }
@@ -65,23 +62,22 @@ int	check_map(t_storage *dat)
 	int		i;
 	char	*map;
 	t_pix	inmap;
-	
+
 	map = dat->map;
 	i = 0;
-	while(dat->map[i])
+	while (dat->map[i++])
 	{
-		//printf("Value in map pos %d:%c\n", i, map[i]);
-		if (map[i] == '0' || is_player(map[i]))
+		if (map[i - 1] == '0' || is_player(map[i - 1]))
 		{
-			if (check_wall(map, i, dat, &inmap))
-				return (error("Map is not surrounded by walls", false), 1);
-			if (is_player(map[i]))
-				if (add_player_dir(dat, map[i], &inmap))
-					return (1);
+			if (check_wall(map, i - 1, dat, &inmap))
+				return (ft_error("Map is not surrounded by walls", false), 1);
+			if (is_player(map[i - 1]) && add_player_dir(dat, map[i -1], &inmap))
+				return (1);
 		}
-		else if (map[i] != '1' && map[i] != ' ')
-			return (error("Unexpected character in map", false), 1);
-		i++;
+		else if (map[i - 1] != '1' && map[i - 1] != ' ')
+			return (ft_error("Unexpected character in map", false), 1);
 	}
+	if (dat->player->dir == -1)
+		return (ft_error("Map has no player", false), 1);
 	return (0);
 }
