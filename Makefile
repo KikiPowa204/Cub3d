@@ -13,12 +13,12 @@ LIBFT_DIR := libft/
 SRCS_DIR := src/
 HEADER_DIR := headers/
 
-SRCS_main := main.c hooks.c main_stage.c game_loop.c draw_funcs.c ray_casting.c ray_casting_helpers.c \
-			calc_utils.c cone_casting.c model3d.c cleanup.c utils.c model3d_utils.c math_utils.c \
-			ray_casting_quadrants.c minimap.c error.c
+SRCS_main := main.c error.c cleanup.c
+SRCS_exec := hooks.c main_stage.c game_loop.c draw_funcs.c ray_casting.c ray_casting_helpers.c cone_casting.c \
+			 model3d.c utils.c model3d_utils.c math_utils.c ray_casting_quadrants.c minimap.c calc_utils.c
 SRCS_parsing := parsing.c get_next_line.c rgb_to_int.c map_mode.c \
-				map_validation.c floor_ceiling_colours.c textures.c
-SRCS := $(SRCS_main) $(addprefix parsing/, $(SRCS_parsing))
+				map_validation.c floor_ceiling_colours.c textures.c check_line_len.c
+SRCS := $(SRCS_main) $(addprefix parsing/, $(SRCS_parsing)) $(addprefix execution/, $(SRCS_exec))
 SRCS := $(addprefix $(SRCS_DIR), $(SRCS))
 OBJS := $(patsubst $(SRCS_DIR)%.c, $(OBJ_DIR)%.o, $(SRCS))
 DEPS := $(patsubst $(SRCS_DIR)%.c, $(DEP_DIR)%.d, $(SRCS))
@@ -29,10 +29,6 @@ LIB_LINKS := $(LIBFT) -lreadline
 CFLAGS_OBJS = -Wall -Wextra -Werror -g -c $< -o $@ -I$(LIBFT_DIR) -I$(HEADER_DIR)
 CFLAGS_NAME = -Wall -Wextra -Werror -g -o $@ $(OBJS) $(LIB_LINKS) -lmlx -lXext -lX11 -lm
 DEP_FLAGS   = -MMD -MP -MT $@ -MF $(DEP_DIR)$*.d
-
-#CFLAGS_OBJS = -Wall -Wextra -Werror -lX11 -lXext -lmlx -g -c $< -o $@ -I$(LIBFT_DIR) -I$(HEADER_DIR)
-#CFLAGS_NAME = -Wall -Wextra -Werror -lX11 -lXext -lmlx -g -o $@ $(OBJS) $(LIB_LINKS)
-#DEP_FLAGS = -MMD -MP -MT $@ -MF $(DEP_DIR)$*.d
 
 all: $(NAME)
 
