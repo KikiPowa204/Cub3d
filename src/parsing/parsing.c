@@ -6,7 +6,7 @@
 /*   By: bastalze <bastalze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 12:48:19 by bastalze          #+#    #+#             */
-/*   Updated: 2026/11/27 19:08:12 by bastalze         ###   ########.fr       */
+/*   Updated: 2026/12/01 14:27:32 by knajmech         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,16 +52,20 @@ int	parse_through(t_storage *dat, char **texture_paths, int fd, int map_fd)
 
 int	check_path_ending(char *path)
 {
-	size_t	len;
+	char	*file;
 	char	*ending;
 
-	len = ft_strlen(path);
-	if (len == 4)
+	if (!path || *path == '\0' || *path == ' ')
 		return (1);
-	ending = path + (len - 4);
-	if (ft_strncmp(ending, ".cub", 4))
+	file = ft_strrchr(path, '/') + 1;
+	if (*file == '\0')
 		return (1);
-	if (len == 5 && path[0] == '.')
+	if (*file == '\0' || *file == ' ')
+		return (1);
+	ending = ft_strrchr(file, '.');
+	if (*ending == '\0')
+		return (1);
+	if (!ft_strncmp(file, ".cub", 5) || ft_strncmp(ending, ".cub", 5))
 		return (1);
 	return (0);
 }
