@@ -6,7 +6,7 @@
 /*   By: bastalze <bastalze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 11:30:03 by knajmech          #+#    #+#             */
-/*   Updated: 2026/11/27 17:45:20 by bastalze         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:33:54 by bastalze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,9 +42,6 @@
 # define DESTROY_NOTIFY 17
 # define SPEED 0.4
 # define MINI_VIEW 10
-
-# define BUFFER_SIZE 10
-//# define FPS 60
 
 //Parsing
 typedef enum e_compass
