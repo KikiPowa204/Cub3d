@@ -36,7 +36,7 @@ If you want to use your own map, note that given description file needs to have 
 1. First part containing the textures for walls and colours for floor and ceiling
 	- The elements of the top part must begin with its type identifier, followed by its information
 	- Wall elements start with the identifier (NO, SO, WE, EA) separated by space(s) followed by the texture path
-	- Floor/ceiling elements start with the identifier (F, C) separated by space(s) followed by the RGB-colours. The colour block is formatted as number followed by a comma and optional space(s). Colours (in order R, G, B) range from 0 to 255
+	- Floor/ceiling elements start with the identifier (F, C) separated by space(s) followed by the RGB-colours. The colour block is formatted as number followed by a comma and optional space(s). Colours are three digits (in order R, G, B) ranging from 0 to 255
 	- Each element can be separated by empty line(s) and can be trailed by spaces
 	- There is no fixed order in which the elements must appear
 2. Second part contains the map
@@ -53,8 +53,8 @@ Examples of description files:
 	WE ./path_to_the_west_texture  
 	EA ./path_to_the_east_texture  
 
-	F 220,100,0  
-	C 225,30,0  
+	F 220, 100, 000  
+	C 225, 030, 000  
 
 			1111111111111111111111111  
 			1000000000110000000000001  
