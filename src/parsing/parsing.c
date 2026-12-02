@@ -6,7 +6,7 @@
 /*   By: bastalze <bastalze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 12:48:19 by bastalze          #+#    #+#             */
-/*   Updated: 2026/12/01 14:27:32 by knajmech         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:07:56 by knajmech         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,13 +57,11 @@ int	check_path_ending(char *path)
 
 	if (!path || *path == '\0' || *path == ' ')
 		return (1);
-	file = ft_strrchr(path, '/') + 1;
-	if (*file == '\0')
-		return (1);
-	if (*file == '\0' || *file == ' ')
+	file = ft_strrchr(path, '/');
+	if (!file || *++file == '\0' || *file == ' ')
 		return (1);
 	ending = ft_strrchr(file, '.');
-	if (*ending == '\0')
+	if (!ending || *ending == '\0')
 		return (1);
 	if (!ft_strncmp(file, ".cub", 5) || ft_strncmp(ending, ".cub", 5))
 		return (1);
