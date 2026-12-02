@@ -22,6 +22,9 @@ as a group, and then parsing and polishing was divided between the two of us.
 
 Minilibx library is required to run binary.
 
+Binary needs to be executed in the root folder, and the textures file need to
+also be in this directory.
+
 Note that given map needs to have a .cub extension and the layout is as follows:
 
 
