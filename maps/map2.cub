@@ -1,4 +1,4 @@
-NO textures/horror1.xpm
+NO textures/horror1.xmp
 SO textures/horror2.xpm
 F 102,51,0
 WE textures/horror3.xpm
@@ -13,3 +13,4 @@ EA textures/horror4.xpm
 1000010N001
 10000001001
 11111111111
+

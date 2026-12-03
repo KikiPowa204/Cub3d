@@ -6,7 +6,7 @@
 /*   By: bastalze <bastalze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 17:23:04 by bastalze          #+#    #+#             */
-/*   Updated: 2026/12/03 11:22:45 by bastalze         ###   ########.fr       */
+/*   Updated: 2026/12/03 11:46:15 by bastalze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,10 @@ int	check_size(size_t lines, int fd, size_t start_map, t_storage *dat)
 		if (errno != 0)
 			return (ft_error("Read failed", true), free(line), 1);
 		if (!line || line[0] == '\n')
+		{
+			free(line);
 			break ;
+		}
 		curr_len = line_len(line);
 		if (dat->max_w < curr_len)
 			dat->max_w = curr_len;
