@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: knajmech <knajmech@student.42vienna.c      +#+  +:+       +#+        */
+/*   By: bastalze <bastalze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 10:45:44 by knajmech          #+#    #+#             */
-/*   Updated: 2026/11/27 12:08:38 by knajmech         ###   ########.fr       */
+/*   Updated: 2026/12/03 11:31:41 by bastalze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,10 +73,10 @@ int	frame_per_second(t_storage *dat)
 
 	gettimeofday(&tv, NULL);
 	milliseconds = (tv.tv_usec / 1000 + tv.tv_sec * 1000);
-	limit = milliseconds + 16;
+	limit = milliseconds + 8;
 	while ((tv.tv_usec / 1000 + tv.tv_sec * 1000) < limit)
 	{
-		usleep(200);
+		usleep(50);
 		gettimeofday(&tv, NULL);
 	}
 	recalc_player_pos(dat, dat->player);

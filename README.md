@@ -26,7 +26,7 @@ MiniLibX library is required to run binary.
 
 1. Run "make" in the root directory.
 2. Run binary with ./cub3D <path to .cub map>
-3. Controls are WASD and left and right arrow are used to rotate.
+3. Controls are WASD (+ Lshift to speed up) and left and right arrow are used to rotate.
 4. Use ESC key or X on window to close game.
 
 ### Description file
