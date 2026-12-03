@@ -35,7 +35,7 @@ This project comes with a variety of description files in the map/ folder.
 If you want to use your own map, note that given description file needs to have a .cub extension and the layout is as follows:
 1. First part containing the textures for walls and colours for floor and ceiling
 	- The elements of the top part must begin with its type identifier, followed by its information
-	- Wall elements start with the identifier (NO, SO, WE, EA) separated by space(s) followed by the texture path (needs to be an xpm file format)
+	- Wall elements start with the identifier (NO, SO, WE, EA) separated by space(s) followed by the texture path. The texture needs to be an xpm file format (< 1000px side length will make it run smoother)
 	- Floor/ceiling elements start with the identifier (F, C) separated by space(s) followed by the RGB-colours. The colour block is formatted as number followed by a comma and optional space(s). Colours are three digits (in order R, G, B) ranging from 0 to 255
 	- Each element can be separated by empty line(s) and can be trailed by spaces
 	- There is no fixed order in which the elements must appear

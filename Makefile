@@ -26,8 +26,8 @@ LIBFT := $(addprefix $(LIBFT_DIR), libft.a)
 
 LIB_LINKS := $(LIBFT) -lreadline
 
-CFLAGS_OBJS = -Wall -Wextra -Werror -g -c $< -o $@ -I$(LIBFT_DIR) -I$(HEADER_DIR)
-CFLAGS_NAME = -Wall -Wextra -Werror -g -o $@ $(OBJS) $(LIB_LINKS) -lmlx -lXext -lX11 -lm
+CFLAGS_OBJS = -Wall -Wextra -Werror -c $< -o $@ -I$(LIBFT_DIR) -I$(HEADER_DIR)
+CFLAGS_NAME = -Wall -Wextra -Werror -o $@ $(OBJS) $(LIB_LINKS) -lmlx -lXext -lX11 -lm
 DEP_FLAGS   = -MMD -MP -MT $@ -MF $(DEP_DIR)$*.d
 
 all: $(NAME)

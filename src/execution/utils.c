@@ -6,7 +6,7 @@
 /*   By: bastalze <bastalze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 10:45:44 by knajmech          #+#    #+#             */
-/*   Updated: 2026/12/03 11:31:41 by bastalze         ###   ########.fr       */
+/*   Updated: 2026/12/03 14:14:12 by bastalze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ int	frame_per_second(t_storage *dat)
 	limit = milliseconds + 8;
 	while ((tv.tv_usec / 1000 + tv.tv_sec * 1000) < limit)
 	{
-		usleep(50);
+		usleep(100);
 		gettimeofday(&tv, NULL);
 	}
 	recalc_player_pos(dat, dat->player);
