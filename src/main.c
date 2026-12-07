@@ -6,7 +6,7 @@
 /*   By: bastalze <bastalze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 10:16:53 by knajmech          #+#    #+#             */
-/*   Updated: 2026/11/27 15:13:43 by bastalze         ###   ########.fr       */
+/*   Updated: 2026/12/07 15:59:12 by bastalze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,6 @@ int	init(t_player *player, t_storage *dat, t_constants *img_mini,
 	dat->img_mini = img_mini;
 	dat->img_3d = img3d;
 	dat->player = player;
-	dat->mlx_ptr = mlx_init();
-	if (!dat->mlx_ptr)
-		return (ft_error("mlx_init", false), 0);
 	dat->floor_c = -1;
 	dat->ceiling_c = -1;
 	player->speed = SPEED;
@@ -71,6 +68,9 @@ int	init_textures(t_storage	*dat, char **texture_paths)
 
 int	mlx_setup(t_constants *img_mini, t_constants *img_3d, t_storage *dat)
 {
+	dat->mlx_ptr = mlx_init();
+	if (!dat->mlx_ptr)
+		return (ft_error("mlx_init", false), 0);
 	dat->win_ptr = mlx_new_window(dat->mlx_ptr, WINDOW_WIDTH, WINDOW_HEIGHT,
 			"cub3D");
 	if (!dat->win_ptr)
