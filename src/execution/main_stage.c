@@ -6,7 +6,7 @@
 /*   By: bastalze <bastalze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 12:03:09 by knajmech          #+#    #+#             */
-/*   Updated: 2026/11/24 11:56:56 by knajmech         ###   ########.fr       */
+/*   Updated: 2026/12/07 15:55:36 by bastalze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ void	draw_background(t_storage *dat)
 		x = 0;
 		while (x < WINDOW_WIDTH)
 		{
-			put_pixel_3d(dat, x, y, 0xffc0cb);
+			put_pixel_3d(dat, x, y, dat->ceiling_c);
 			x++;
 		}
 		y++;
@@ -57,7 +57,7 @@ void	draw_background(t_storage *dat)
 		x = 0;
 		while (x < WINDOW_WIDTH)
 		{
-			put_pixel_3d(dat, x, y, 0x000000);
+			put_pixel_3d(dat, x, y, dat->floor_c);
 			x++;
 		}
 		y++;
