@@ -6,7 +6,7 @@
 /*   By: bastalze <bastalze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 10:16:53 by knajmech          #+#    #+#             */
-/*   Updated: 2026/12/07 15:59:12 by bastalze         ###   ########.fr       */
+/*   Updated: 2026/12/08 12:55:37 by bastalze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,4 +109,5 @@ int	main(int ac, char **av)
 	free_txt(texture_paths);
 	setup_hooks(&dat);
 	mlx_loop(dat.mlx_ptr);
+	cleanup(&dat);
 }
