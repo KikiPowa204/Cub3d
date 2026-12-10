@@ -6,7 +6,7 @@
 /*   By: knajmech <knajmech@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 08:21:24 by knajmech          #+#    #+#             */
-/*   Updated: 2026/02/11 08:00:17 by knajmech         ###   ########.fr       */
+/*   Updated: 2026/12/07 12:33:16 by knajmech         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,14 +18,12 @@
 # include <stddef.h>
 # include <limits.h>
 
-typedef struct s_stack
+typedef struct s_list
 {
-	int				num;
-	int				index;
-	int				cost_to_top;
-	struct s_stack	*next;
-	struct s_stack	*prev;
-}				t_stack;
+	void			*content;
+	struct s_list	*next;
+
+}				t_list;
 
 long	ft_atoi(char *nptr);
 void	ft_bzero(void *s, size_t n);
@@ -64,13 +62,13 @@ int		ft_toupper(int c);
 void	*ft_calloc(size_t nmemb, size_t size);
 char	*ft_strdup(const char *s);
 
-t_stack	*ft_lstnew(int content);
+//t_list	*ft_lstnew(int content);
 //void	ft_lstadd_front(t_list **lst, t_list *new);
-int		ft_lstsize(t_stack *lst);
+//int		ft_lstsize(t_list *lst);
 //t_list	*ft_lstlast(t_list *lst);
 //void	ft_lstadd_back(t_list **lst, t_list *new);
 //void	ft_lstdelone(t_list *lst, void (*del)(void*));
-void	ft_lstclear(t_stack **lst);
+//void	ft_lstclear(t_list **lst);
 //void	ft_lstiter(t_list *lst, void (*f)(void *));
 //t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));
 
