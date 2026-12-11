@@ -6,7 +6,7 @@
 /*   By: knajmech <knajmech@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 08:21:24 by knajmech          #+#    #+#             */
-/*   Updated: 2026/12/07 12:33:16 by knajmech         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:42:29 by knajmech         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,8 @@ int		ft_tolower(int c);
 int		ft_toupper(int c);
 void	*ft_calloc(size_t nmemb, size_t size);
 char	*ft_strdup(const char *s);
+char	*ft_strndup(const char *s, char delimiter);
+int		ft_strlen_char(const char *s, char delimiter);
 
 //t_list	*ft_lstnew(int content);
 //void	ft_lstadd_front(t_list **lst, t_list *new);

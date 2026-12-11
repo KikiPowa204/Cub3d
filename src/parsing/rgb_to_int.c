@@ -6,7 +6,7 @@
 /*   By: bastalze <bastalze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 15:20:21 by bastalze          #+#    #+#             */
-/*   Updated: 2026/11/25 15:07:25 by knajmech         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:26:17 by knajmech         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,8 @@ int	rgb_to_int(t_storage *dat, t_colours *rgb, bool floor)
 			return (ft_error
 				("Description file: Floor is listed multiple times",
 					false), 1);
-		dat->floor_c = rgb->red + rgb->green * 256
-			+ rgb->blue * 256 * 256;
+		dat->floor_c = rgb->red * 256 * 256 + rgb->green * 256
+			+ rgb->blue;
 	}
 	else
 	{
@@ -29,8 +29,8 @@ int	rgb_to_int(t_storage *dat, t_colours *rgb, bool floor)
 			return (ft_error
 				("Description file: Ceiling is listed multiple times",
 					false), 1);
-		dat->ceiling_c = rgb->red + rgb->green * 256
-			+ rgb->blue * 256 * 256;
+		dat->ceiling_c = rgb->red *256 * 256 + rgb->green * 256
+			+ rgb->blue;
 	}
 	return (0);
 }

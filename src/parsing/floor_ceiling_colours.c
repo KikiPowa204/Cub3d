@@ -6,11 +6,11 @@
 /*   By: bastalze <bastalze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 12:52:45 by bastalze          #+#    #+#             */
-/*   Updated: 2026/11/27 19:10:10 by bastalze         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:43:34 by knajmech         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "../../headers/cub3d.h"
 
 int	char_into_int_colours(int z, char *colour, t_colours *rgb)
 {
@@ -36,6 +36,7 @@ int	parse_rgb_number(int *i, char *colour, char *line)
 			("Wall or ceiling colours aren't positive numbers", false), 1);
 	while (j < 3 && line[*i] != ',' && line[*i] != '\n' && line[*i] != ' ')
 	{
+		ft_str
 		if (ft_isdigit(line[*i]))
 			colour[j] = line[*i];
 		else
@@ -45,6 +46,8 @@ int	parse_rgb_number(int *i, char *colour, char *line)
 		(*i)++;
 		j++;
 	}
+	if (j != 3)
+		return (ft_error("Missing RGB value", false), 1);
 	colour[j] = 0;
 	return (0);
 }
