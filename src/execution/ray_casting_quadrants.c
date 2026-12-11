@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ray_casting_quadrants.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: knajmech <knajmech@student.42vienna.c      +#+  +:+       +#+        */
+/*   By: knajmech <knajmech@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 10:44:27 by knajmech          #+#    #+#             */
-/*   Updated: 2026/11/24 11:53:43 by knajmech         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:02:06 by knajmech         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ void	top_right(t_player *player, t_storage *data, t_coordinates ray_h,
 		alter_values(tan_a, &ray_v.map.y, 1, &ray_v.map.x);
 	if (ray_v.length > ray_h.length)
 	{
-		ray_h.tex = NORTH;
+		ray_h.tex = SOUTH;
 		model3d(ray_h, data);
 		bresenham_algo(bres_transform(player->x, player->y, data->mini),
 			bres_transform(ray_h.map.x, ray_h.map.y, data->mini), data);
@@ -57,7 +57,7 @@ void	top_left(t_player *player, t_storage *data, t_coordinates ray_h,
 		alter_values(tan_a, &ray_v.map.y, -1, &ray_v.map.x);
 	if (ray_v.length > ray_h.length)
 	{
-		ray_h.tex = NORTH;
+		ray_h.tex = SOUTH;
 		model3d(ray_h, data);
 		bresenham_algo(bres_transform(player->x, player->y, data->mini),
 			bres_transform(ray_h.map.x, ray_h.map.y, data->mini), data);
@@ -86,7 +86,7 @@ void	bottom_left(t_player *player, t_storage *data, t_coordinates ray_h,
 		alter_values(tan_a, &ray_v.map.y, -1, &ray_v.map.x);
 	if (ray_v.length > ray_h.length)
 	{
-		ray_h.tex = SOUTH;
+		ray_h.tex = NORTH;
 		model3d(ray_h, data);
 		bresenham_algo(bres_transform(player->x, player->y, data->mini),
 			bres_transform(ray_h.map.x, ray_h.map.y, data->mini), data);
@@ -115,7 +115,7 @@ void	bottom_right(t_player *player, t_storage *data, t_coordinates ray_h,
 		alter_values(tan_a, &ray_v.map.y, 1, &ray_v.map.x);
 	if (ray_v.length > ray_h.length)
 	{
-		ray_h.tex = SOUTH;
+		ray_h.tex = NORTH;
 		model3d(ray_h, data);
 		bresenham_algo(bres_transform(player->x, player->y, data->mini),
 			bres_transform(ray_h.map.x, ray_h.map.y, data->mini), data);

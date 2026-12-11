@@ -46,14 +46,6 @@ FORCE:
 	@printf "$(BOLD)$(BLUE)       Compile Project          $(RESET)\n"
 	@printf "$(GREEN)======================================$(RESET)\n"
 
-norm:
-	./norm.sh
-
-test:
-	@cc tests/base_test.c -Ilibft -Llibft -lft -lcriterion -o test
-	@./test
-	rm -rf test
-
 $(OBJ_DIR)%.o: $(SRCS_DIR)%.c | $(OBJ_DIR) $(DEP_DIR)
 	@mkdir -p $(dir $@) $(dir $(DEP_DIR)$*.d)
 	$(CC) $(CFLAGS_OBJS) $(DEP_FLAGS)
