@@ -4,5 +4,6 @@ obj/
 libft/*.o
 libft/libft.a
 compile_flags.txt
+.clang_complete
 .vscode
 tester

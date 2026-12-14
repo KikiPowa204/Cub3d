@@ -3,8 +3,8 @@ SO textures/Texturelabs_LensFX_174S.xpm
 WE textures/Texturelabs_Paper_278S.xpm
 EA textures/Texturelabs_Wood_134S.xpm
 
-F 255,0,0
-C 0,0,0
+F 255, 255, 255
+C 0, 0, 0
 
 111111111111111111111111111111
 100000001000000000000000000001

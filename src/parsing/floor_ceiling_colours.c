@@ -6,11 +6,11 @@
 /*   By: bastalze <bastalze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 12:52:45 by bastalze          #+#    #+#             */
-/*   Updated: 2026/12/14 08:57:09 by knajmech         ###   ########.fr       */
+/*   Updated: 2026/12/14 10:37:43 by knajmech         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../headers/cub3d.h"
+#include "cub3d.h"
 
 int	char_into_int_colours(int z, char *colour, t_colours *rgb)
 {
@@ -37,6 +37,11 @@ static bool	count_commas(char *str, int count_lim)
 	{
 		if (str[i] == ',')
 			count++;
+		if (!ft_strncmp(&str[i], ",,", 2))
+		{
+			count = 0;
+			break ;
+		}
 		i++;
 	}
 	if (count != count_lim)
@@ -66,8 +71,6 @@ int	parse_rgb_number(int *i, char *colour, char *line)
 		(*i)++;
 		j++;
 	}
-	if (j != 3)
-		return (ft_error("Missing RGB value", false), 1);
 	colour[j] = 0;
 	return (0);
 }
@@ -87,7 +90,7 @@ int	parse_rgb_block(int *i, char *line, t_colours *rgb)
 		z++;
 		if (z >= 3)
 			break ;
-		if (line[*i] != ',')
+		if (line[*i] != ',' || !ft_strncmp(ft_strrchr(line, ','), ",\n", 2))
 			return (ft_error("Wall or ceiling invalid input", false), 1);
 		(*i)++;
 		while (line[*i] == ' ')
@@ -105,7 +108,7 @@ int	get_colour(t_storage *dat, char *line, int *elements, bool floor)
 	ft_bzero(&rgb, sizeof(t_colours));
 	while (line[i] == ' ')
 		i++;
-	if (parse_rgb_block(&i, line, &rgb))
+	if (!count_commas(line, 2) || parse_rgb_block(&i, line, &rgb))
 		return (1);
 	while (line[i] == ' ')
 		i++;
