@@ -6,7 +6,7 @@
 /*   By: bastalze <bastalze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 12:52:45 by bastalze          #+#    #+#             */
-/*   Updated: 2026/12/11 17:43:34 by knajmech         ###   ########.fr       */
+/*   Updated: 2026/12/14 08:57:09 by knajmech         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,27 @@ int	char_into_int_colours(int z, char *colour, t_colours *rgb)
 		return (0);
 }
 
+static bool	count_commas(char *str, int count_lim)
+{
+	int	i;
+	int	count;
+
+	count = 0;
+	i = 0;
+	while (str[i])
+	{
+		if (str[i] == ',')
+			count++;
+		i++;
+	}
+	if (count != count_lim)
+	{
+		ft_error("Ceiling/Colour formatting incorrect", false);
+		return (false);
+	}
+	return (true);
+}
+
 int	parse_rgb_number(int *i, char *colour, char *line)
 {
 	int	j;
@@ -36,7 +57,6 @@ int	parse_rgb_number(int *i, char *colour, char *line)
 			("Wall or ceiling colours aren't positive numbers", false), 1);
 	while (j < 3 && line[*i] != ',' && line[*i] != '\n' && line[*i] != ' ')
 	{
-		ft_str
 		if (ft_isdigit(line[*i]))
 			colour[j] = line[*i];
 		else
