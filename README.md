@@ -40,7 +40,7 @@ If you want to use your own map, note that given description file needs to have 
 	- Each element can be separated by empty line(s) and can be trailed by spaces
 	- There is no fixed order in which the elements must appear
 2. Second part contains the map
-	- It must be composed of only 6 possible characters: 0 for an empty space, 1 for a wall, and N,S,E or W for the player’s start position and spawning orientation
+	- It must be composed of only 6 possible characters: 0 for a floor tile, 1 for a wall, and N,S,E or W for the player’s start position and spawning orientation. Space also is a valid character which is deemed as a void tile on the map.
 	- The map must be surrounded by walls (it mustn't be possible to see or walk out)
 	- To create a shape that doesn't have a straight right edge use spaces to offset the beginning of the map line
 
